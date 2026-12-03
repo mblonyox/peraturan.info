@@ -85,8 +85,7 @@ const imgUrl = `https://picsum.photos/seed/${hashedSeed}/800?blur=5`;
           .
         </p>
         <a class="btn btn-primary" href="/all">
-          {" "}
-          Lihat Semua Peraturan.{" "}
+          Lihat Semua Peraturan.
         </a>
       </div>
     </div>
@@ -97,15 +96,17 @@ const imgUrl = `https://picsum.photos/seed/${hashedSeed}/800?blur=5`;
       {terbaru.slice(0, 5).map(({ path, nomor, judul, tanggal }) => (
         <li class="list-row">
           <div class="flex flex-col items-center justify-center card p-4 bg-base-300 font-thin opacity-50">
-            <span class="text-xs">{tanggal.split(" ")[1].slice(0, 3)}</span>
-            <span class="text-4xl">{tanggal.split(" ")[0]}</span>
-            <span class="text-sm border-t border-dashed">
+            <span class="text-xl">{tanggal.split(" ")[1].slice(0, 3)}</span>
+            <span class="text-3xl">
+              {tanggal.split(" ")[0].padStart(2, "0")}
+            </span>
+            <span class="text-sm border-t border-dashed mt-1">
               {tanggal.split(" ")[2]}
             </span>
           </div>
           <Image
             alt={judul}
-            class="h-auto rounded-xs"
+            class="rounded-xs"
             height={110}
             loading="lazy"
             src={new URL(path + "/thumbnail.png?size=xs", Astro.site).href}
@@ -116,7 +117,7 @@ const imgUrl = `https://picsum.photos/seed/${hashedSeed}/800?blur=5`;
             <a class="font-semibold link" href={path}>
               <Icon class="inline" name="ri:link" /> {nomor}
             </a>
-            <p class="text-sm">{judul}</p>
+            <p class="text-sm line-clamp-3">{judul}</p>
           </div>
         </li>
       ))}
@@ -131,7 +132,7 @@ const imgUrl = `https://picsum.photos/seed/${hashedSeed}/800?blur=5`;
           </div>
           <Image
             alt={judul}
-            class="h-auto rounded-xs"
+            class="rounded-xs"
             height={110}
             loading="lazy"
             src={new URL(path + "/thumbnail.png?size=xs", Astro.site).href}
@@ -142,7 +143,7 @@ const imgUrl = `https://picsum.photos/seed/${hashedSeed}/800?blur=5`;
             <a class="font-semibold link" href={path}>
               <Icon class="inline" name="ri:link" /> {nomor}
             </a>
-            <p class="text-sm">{judul}</p>
+            <p class="text-sm line-clamp-3">{judul}</p>
           </div>
         </li>
       ))}
