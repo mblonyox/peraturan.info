@@ -6,7 +6,7 @@ import PartialsOgImage from "@/components/partials/OgImage";
 import { YEAR } from "@/lib/constants";
 import { getPeraturan } from "@/lib/db";
 import { marked, type PeraturanToken } from "@/lib/marked";
-import { getData } from "@/lib/utils/data";
+import { getDataText } from "@/lib/utils/data";
 import { handlerPartials } from "@/lib/utils/partials";
 import { $peraturanPaths } from "@/lib/utils/validate";
 
@@ -26,7 +26,7 @@ export const GET: APIRoute = async ({
   const peraturan = await getPeraturan({ jenis, tahun, nomor });
   if (!peraturan) return rewrite("/404");
   const path = `${jenis}/${tahun}/${nomor}/fulltext.md`;
-  const md = await getData(path, { format: "text" });
+  const md = await getDataText(path);
   if (!md) return rewrite("/404");
   let rootTokens = marked.lexer(md) as PeraturanToken[];
   if (partials === "isi") {

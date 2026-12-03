@@ -5,7 +5,7 @@ interface Props {
   title: string;
   description: string;
   url: string;
-  thumbnail?: ArrayBuffer;
+  thumbnail?: Uint8Array;
 }
 
 export default function OpenGraphImage({

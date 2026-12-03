@@ -6,7 +6,7 @@ import { EnumChangefreq, type SitemapItemLoose, SitemapStream } from "sitemap";
 import { YEAR } from "@/lib/constants";
 import { getListPeraturan } from "@/lib/db";
 import { marked, type PeraturanToken } from "@/lib/marked";
-import { getData } from "@/lib/utils/data";
+import { getDataText } from "@/lib/utils/data";
 import { $peraturanPaths } from "@/lib/utils/validate";
 
 export const GET: APIRoute = async ({ params, site, cache, rewrite }) => {
@@ -52,7 +52,7 @@ async function* generateItems(
       priority: 0.5,
     };
     const path = `${jenis}/${tahun}/${p.nomor}/fulltext.md`;
-    const md = await getData(path, { format: "text" });
+    const md = await getDataText(path);
     if (md) {
       const paths = getPartialPaths(md);
       for await (const path of paths) {

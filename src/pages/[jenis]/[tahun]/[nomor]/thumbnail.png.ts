@@ -6,7 +6,7 @@ import placeholder from "@/assets/placeholder.png?inline";
 import Thumbnail from "@/components/Thumbnail";
 import { YEAR } from "@/lib/constants";
 import { getPeraturan, type Peraturan } from "@/lib/db";
-import { getData } from "@/lib/utils/data";
+import { getDataBytes } from "@/lib/utils/data";
 import { $peraturanPaths } from "@/lib/utils/validate";
 
 export async function getThumbnailBytes(
@@ -15,7 +15,8 @@ export async function getThumbnailBytes(
   height?: number,
 ) {
   const { jenis, tahun, nomor } = peraturan;
-  let thumbnail = await getData(`${jenis}/${tahun}/${nomor}/thumbnail.png`);
+  const path = `${jenis}/${tahun}/${nomor}/thumbnail.png`;
+  let thumbnail = await getDataBytes(path);
   if (!thumbnail) {
     try {
       const imageResponse = await ImageResponse.create(
@@ -26,15 +27,17 @@ export async function getThumbnailBytes(
         }),
         { width: 540, height: 890, fonts: [new GoogleFont("EB Garamond")] },
       );
-      thumbnail = await imageResponse.arrayBuffer();
+      thumbnail = await imageResponse.bytes();
     } catch (error) {
       console.error(error);
     }
   }
-  thumbnail ??= Buffer.from(placeholder.split(",")[1], "base64").buffer;
+  thumbnail ??= new Uint8Array(
+    Buffer.from(placeholder.split(",")[1], "base64"),
+  );
   if (width && height) {
     const input = Buffer.from(thumbnail);
-    thumbnail = resize(input, { width, height }).buffer as ArrayBuffer;
+    thumbnail = resize(input, { width, height });
   }
   return thumbnail;
 }
@@ -69,7 +72,7 @@ export const GET: APIRoute = async ({
       break;
   }
   const thumbnail = await getThumbnailBytes(peraturan, width, height);
-  return new Response(thumbnail, {
+  return new Response(Buffer.from(thumbnail), {
     headers: {
       "Content-Type": "image/png",
       "No-Vary-Search": 'key-order, params, except("size")',

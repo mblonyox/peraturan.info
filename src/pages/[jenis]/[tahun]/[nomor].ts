@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 
 import { YEAR } from "@/lib/constants";
-import { getData } from "@/lib/utils/data";
+import { isDataExists } from "@/lib/utils/data";
 import { $peraturanPaths } from "@/lib/utils/validate";
 
 export const ALL: APIRoute = async ({ params, redirect, cache, rewrite }) => {
@@ -13,7 +13,7 @@ export const ALL: APIRoute = async ({ params, redirect, cache, rewrite }) => {
     tags: [`${jenis}/${tahun}/${nomor}`],
   });
   const path = `${jenis}/${tahun}/${nomor}/fulltext.md`;
-  const hasFulltext = await getData(path, { format: "bool" });
+  const hasFulltext = await isDataExists(path);
   const subPath = hasFulltext ? "isi" : "info";
   return redirect(`/${jenis}/${tahun}/${nomor}/${subPath}`);
 };

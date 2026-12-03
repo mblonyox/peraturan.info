@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
 import { z } from "zod";
 
-import { getData } from "@/lib/utils/data";
+import { revalidateData } from "@/lib/utils/data";
 
 const payloadSchema = z.object({
   path: z.string().optional(),
@@ -20,16 +20,16 @@ export const POST: APIRoute = async ({ cache, request }) => {
     }
     const { path, tags } = payloadSchema.parse(await request.json());
     await cache.invalidate({ path, tags });
-    await Promise.all(
+    const datas = await Promise.all(
       (tags ?? [])
         .filter((t) => /^\s+\/\d{4}\/\d+$/.test(t))
-        .map(async (t) => [
-          await getData(t + "/fulltext.md", { cache: "no-cache" }),
-          await getData(t + "/thumbnail.png", { cache: "no-cache" }),
+        .flatMap((t) => [
+          revalidateData(t + "/fulltext.md"),
+          revalidateData(t + "/thumbnail.png"),
         ]),
     );
 
-    return Response.json({ ok: true });
+    return Response.json({ ok: true, datas });
   } catch (error: unknown) {
     return Response.json(
       {
