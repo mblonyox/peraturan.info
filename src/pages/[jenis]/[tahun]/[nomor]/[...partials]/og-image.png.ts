@@ -28,27 +28,24 @@ export const GET: APIRoute = async ({
   const path = `${jenis}/${tahun}/${nomor}/fulltext.md`;
   const md = await getDataText(path);
   if (!md) return rewrite("/404");
-  let rootTokens = marked.lexer(md) as PeraturanToken[];
-  if (partials === "isi") {
-    rootTokens = rootTokens.filter((t) =>
-      [
-        "judul",
-        "frasa-jabatan",
-        "konsideran",
-        "dasar-hukum",
-        "diktum",
-      ].includes(t.type),
-    );
-  }
+  const rootTokens = marked.lexer(md) as PeraturanToken[];
   const data = handlerPartials(partials, rootTokens);
   if (!data) return rewrite("/404");
-  const { tokens, title } = data;
-  const url = new URL(peraturan.path + "/" + partials, site?.origin).href;
+
+  if (
+    partials === "isi" ||
+    partials === "pembukaan" ||
+    partials === "batang-tubuh"
+  )
+    data.tokens.splice(1);
 
   cache.set({
     maxAge: YEAR,
     tags: [`${jenis}/${tahun}/${nomor}`, "og-image"],
   });
+
+  const url = new URL(peraturan.path + "/" + partials, site?.origin).href;
+  const { tokens, title } = data;
 
   return ImageResponse.create(
     PartialsOgImage({
