@@ -78,6 +78,13 @@ function* getSubPaths(tokens: PeraturanToken[], path = ""): Generator<string> {
     if (["judul", "konsideran", "dasar-hukum"].includes(token.type)) {
       yield "/" + token.type;
     }
+    if (token.type === "butir-list" && path.startsWith("/pasal-")) {
+      for (const item of token.items ?? []) {
+        if (item.type === "butir-item" && /^\d+\.$/.test(item.marker)) {
+          yield path + "/angka-" + item.marker.replace(".", "");
+        }
+      }
+    }
     if (!token.nomor) continue;
     const slug = token.nomor
       .toLowerCase()
