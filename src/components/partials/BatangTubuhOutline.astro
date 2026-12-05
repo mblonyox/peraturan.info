@@ -35,10 +35,8 @@ const judul = "judul" in token && token.judul ? token.judul : nomor;
 const slug = slugify(nomor);
 const subPath = (token.type === "pasal" ? basePath : path) + `/${slug}`;
 const subTokens = childTokens(token).filter(subTokenFilter);
-const angkaPasalRomawi =
+const angkaPasalPerubahan =
   (token.type === "pasal" &&
-    token.nomor &&
-    /Pasal [MDCLXVI]+/.test(token.nomor) &&
     childTokens(token)
       .flatMap((token) =>
         token.type === "butir-list" ? (token.items as PeraturanToken[]) : [],
@@ -55,8 +53,8 @@ const angkaPasalRomawi =
 let preview: string | undefined;
 if (token.type === "pasal" && !subTokens.length) {
   preview = token.raw.substring(judul.length).trim();
-  if (angkaPasalRomawi.length) {
-    preview = preview.split(angkaPasalRomawi[0].text)[0].trim();
+  if (angkaPasalPerubahan.length) {
+    preview = preview.split(angkaPasalPerubahan[0].text, 1)[0].trim();
   }
 } else if (token.type === "ayat" && token.nomor) {
   preview = token.raw.substring(token.nomor.length).trim();
@@ -111,9 +109,9 @@ if (token.type == "pasal") {
         </span>
       </a>
       {preview && <cite class="text-wrap">{ellipsis(preview)}</cite>}
-      {angkaPasalRomawi.length > 0 && (
+      {angkaPasalPerubahan.length > 0 && (
         <ul>
-          {angkaPasalRomawi.map(({ href, text }) => (
+          {angkaPasalPerubahan.map(({ href, text }) => (
             <li>
               <a class="link text-wrap" href={href}>
                 <span>
