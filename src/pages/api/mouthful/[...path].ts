@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { env } from "cloudflare:workers";
 
 import { YEAR } from "@/lib/constants";
 import { proxy } from "@/lib/utils/proxy";
@@ -9,7 +10,7 @@ export const ALL: APIRoute = async ({
   request,
   cache,
 }) => {
-  const MOUTHFUL_URL = process.env.MOUTHFUL_URL;
+  const MOUTHFUL_URL = env.MOUTHFUL_URL;
   if (!MOUTHFUL_URL)
     return new Response("MOUTHFUL_URL is not defined", { status: 500 });
   try {
