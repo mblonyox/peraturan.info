@@ -452,9 +452,6 @@ const container: TokenizerAndRendererExtension = {
       const indent = cap[1];
       const innerContent = indent ? cap[2].replaceAll(indent, "") : cap[2];
       this.lexer.blockTokens(innerContent, token.tokens);
-      if (innerContent.includes("BAB IXA")) {
-        console.log({ token, innerContent, tokens: token.tokens });
-      }
       return token;
     }
   },
