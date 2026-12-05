@@ -23,11 +23,12 @@ const rules = {
   diktum: /^(Dengan[^]+\n)?MEMUTUSKAN:\n/,
   mencabut: /^Mencabut[ \t]*:[ \t]*\n([^]+?)(?:\n{2,}|$)/,
   menetapkan: /^Menetapkan[ \t]*:[ \t]*\n([^]+?)(?:\n{2,}|$)/,
-  buku: /^((BUKU [A-Z ]+)\n[^]+?)\n\n([^]+?)(?=\nBUKU [A-Z ]+\n|\n{3,}|$)/,
-  bab: /^((BAB [MDCLXVI]+)\n[^]+?)\n\n([^]+?)(?=\nBAB [MDCLXVI]+\n|\n{3,}|$)/,
+  buku: /^((BUKU [A-Z ]+)\n[^]+?)(?:\n\n([^]+?))?(?=\nBUKU [A-Z ]+\n|\n{3,}|$)/,
+  bab: /^((BAB [MDCLXVI]+[A-Z]*)\n[^]+?)(?:\n\n([^]+?))?(?=\nBAB [MDCLXVI]+[A-Z]*\n|\n{3,}|$)/,
   bagian:
-    /^((Bagian [\w ]+?)\n[^]+?)\n\n([^]+?)(?=\nBagian [\w ]+?\n|\n{3,}|$)/,
-  paragraf: /^((Paragraf \d+)\n[^]+?)\n\n([^]+?)(?=\nParagraf \d+\n|\n{3,}|$)/,
+    /^((Bagian Ke[\w ]+?)\n[^]+?)(?:\n\n([^]+?))?(?=\nBagian Ke[\w ]+?\n|\n{3,}|$)/,
+  paragraf:
+    /^((Paragraf \d+)\n[^]+?)(?:\n\n([^]+?))?(?=\nParagraf \d+\n|\n{3,}|$)/,
   pasal: /^(Pasal \d+[A-Z]*)\n([^]+?)(?=\nPasal \d+[A-Z]*\n|\n{3,}|$)/,
   pasalRomawi: /^(Pasal [MDCLXVI]+)\n([^]+?)(?=\nPasal [MDCLXVI]+\n|\n{3,}|$)/,
   ayat: /^(\(\d+[a-z]*\))[ \t]([^]+?)(?=\n\(\d+[a-z]*\)[ \t]|\n{3,}|$)/,
@@ -451,6 +452,9 @@ const container: TokenizerAndRendererExtension = {
       const indent = cap[1];
       const innerContent = indent ? cap[2].replaceAll(indent, "") : cap[2];
       this.lexer.blockTokens(innerContent, token.tokens);
+      if (innerContent.includes("BAB IXA")) {
+        console.log({ token, innerContent, tokens: token.tokens });
+      }
       return token;
     }
   },

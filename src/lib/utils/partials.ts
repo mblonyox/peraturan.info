@@ -136,8 +136,8 @@ export function handlerPartials(
     return { tokens: [token], prev, next, title, description };
   }
 
-  function handlePasalRomawiPartial(): Data | null {
-    const re = /^(pasal-[mdclxvi]+)(?:\/angka-(\d+))?$/;
+  function handlePasalPerubahanPartial(): Data | null {
+    const re = /^(pasal-(?:[mdclxvi]+|\d+))(?:\/angka-(\d+))?$/;
     const match = re.exec(partials);
     if (!match) return null;
     const [, pasal, angka] = match;
@@ -279,7 +279,7 @@ export function handlerPartials(
     handleIsi() ??
     handleRootPartial() ??
     handlePasalPartial() ??
-    handlePasalRomawiPartial() ??
+    handlePasalPerubahanPartial() ??
     handleBukuPartial()
   );
 }
