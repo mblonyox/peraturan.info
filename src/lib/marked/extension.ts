@@ -33,7 +33,7 @@ const rules = {
   ayat: /^(\(\d+[a-z]*\))[ \t]([^]+?)(?=\n\(\d+[a-z]*\)[ \t]|\n{3,}|$)/,
   butir: /^([ \t]{0,6})([a1][\)\.])[ \t][^\n]+?(?=\n|$)/,
   container: /^([ \t]{0,6}):{3}\n([^]+?)\n\1:{3}/,
-  indentedBlock: /^(?:(?:&nbsp;){4}[^\n]+\n?)+/,
+  indentedBlock: /^(?:(?:&emsp;){2}[^\n]+\n?)+/,
 };
 
 const judul: TokenizerAndRendererExtension = {
@@ -466,7 +466,7 @@ const indentedBlock: TokenizerAndRendererExtension = {
   tokenizer(src: string) {
     const cap = rules.indentedBlock.exec(src);
     if (cap) {
-      const text = cap[0].replaceAll("&nbsp;", "");
+      const text = cap[0].replaceAll("&emsp;", "");
       const item = {
         type: "indented-block",
         raw: cap[0],

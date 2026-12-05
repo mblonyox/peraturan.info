@@ -103,7 +103,11 @@
   }
 
   .indent {
-    margin-inline-start: 50%;
+    display: flow-root;
+
+    * {
+      float: inline-end;
+    }
   }
 }
 @media screen {
