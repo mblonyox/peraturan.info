@@ -7,12 +7,15 @@ import { defineConfig } from "astro/config";
 import icon from "astro-iconset";
 
 import manifest from "./src/assets/manifest.json";
-import { BASE_URL } from "./src/lib/constants";
 
 /**
  * @see https://astro.build/config
  */
 export default defineConfig({
+  site:
+    process.env.NODE_ENV === "development"
+      ? "http://localhost:4321"
+      : "https://peraturan.info",
   output: "server",
   adapter: cloudflare({
     imagesBindingName: false,
@@ -127,6 +130,5 @@ export default defineConfig({
   cache: {
     provider: cacheCloudflare(),
   },
-  site: BASE_URL,
   session: false,
 });

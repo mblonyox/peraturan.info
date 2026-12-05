@@ -7,46 +7,37 @@ const baseUrls = import.meta.env.DEV
       "https://raw.githack.com/mblonyox/data-peraturan/main/",
     ];
 
-export async function getDataText(path: string): Promise<string | null> {
+async function getDataResponse(path: string, method?: Request["method"]) {
   for (const baseUrl of baseUrls) {
     const url = new URL(path, baseUrl);
-    const response = await fetch(url);
-    if (response.ok) return response.text();
+    const response = await fetch(url, { method });
+    if (response.ok) return response;
     if (response.status === 404) return null;
     if (response.status === 429 || response.status === 403) continue;
     throw new Error(`HttpError: ${response.status} ${response.statusText}`);
   }
-  throw new Error("Cannot get data from any base URL");
+  throw new Error("Cannot get data from any Data's Base URLs.");
+}
+
+export async function getDataText(path: string): Promise<string | null> {
+  const response = await getDataResponse(path);
+  return response?.text() ?? null;
 }
 
 export async function getDataBytes(path: string): Promise<Uint8Array | null> {
-  for (const baseUrl of baseUrls) {
-    const url = new URL(path, baseUrl);
-    const response = await fetch(url);
-    if (response.ok) return response.bytes();
-    if (response.status === 404) return null;
-    if (response.status === 429 || response.status === 403) continue;
-    throw new Error(`HttpError: ${response.status} ${response.statusText}`);
-  }
-  throw new Error("Cannot get data from any base URL");
+  const response = await getDataResponse(path);
+  return response?.bytes() ?? null;
 }
 
 export async function isDataExists(path: string): Promise<boolean> {
-  for (const baseUrl of baseUrls) {
-    const url = new URL(path, baseUrl);
-    const response = await fetch(url, { method: "HEAD" });
-    if (response.ok) return true;
-    if (response.status === 404) return false;
-    if (response.status === 429 || response.status === 403) continue;
-    throw new Error(`HttpError: ${response.status} ${response.statusText}`);
-  }
-  throw new Error("Cannot get data from any base URL");
+  const response = await getDataResponse(path, "HEAD");
+  return !!response;
 }
 
-export function revalidateData(path: string) {
+export async function revalidateData(path: string) {
   const promises = baseUrls.map(async (baseUrl) => {
     const url = new URL(path, baseUrl);
     await fetch(url, { cache: "no-cache" });
   });
-  return Promise.allSettled(promises);
+  return await Promise.allSettled(promises);
 }
