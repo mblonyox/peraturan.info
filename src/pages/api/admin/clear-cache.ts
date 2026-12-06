@@ -5,11 +5,13 @@ import { z } from "zod";
 import { revalidateData } from "@/lib/utils/data";
 
 const payloadSchema = z.object({
+  purgeEverything: z.literal(true).optional(),
+  pathPrefixes: z.string().array().optional(),
   path: z.string().optional(),
-  tags: z.array(z.string()).optional(),
+  tags: z.string().array().optional(),
 });
 
-export const POST: APIRoute = async ({ cache, request }) => {
+export const POST: APIRoute = async ({ cache, request, locals }) => {
   try {
     const apiKey = request.headers.get("x-api-key");
     if (apiKey !== env.ADMIN_API_KEY) {
@@ -18,7 +20,17 @@ export const POST: APIRoute = async ({ cache, request }) => {
         { status: 401 },
       );
     }
-    const { path, tags } = payloadSchema.parse(await request.json());
+    const json = await request.json();
+    const { path, tags, pathPrefixes, purgeEverything } =
+      await payloadSchema.parseAsync(json);
+    if (purgeEverything) {
+      await locals.cfContext.cache?.purge({ purgeEverything });
+      return Response.json({ ok: true, message: "Purged everything." });
+    }
+    if (pathPrefixes) {
+      await locals.cfContext.cache?.purge({ pathPrefixes });
+      return Response.json({ ok: true, message: "Purged path prefixes." });
+    }
     await cache.invalidate({ path, tags });
     const datas = await Promise.all(
       (tags ?? [])
@@ -28,8 +40,7 @@ export const POST: APIRoute = async ({ cache, request }) => {
           revalidateData(t + "/thumbnail.png"),
         ]),
     );
-
-    return Response.json({ ok: true, datas });
+    return Response.json({ ok: true, message: "Purged cache.", datas });
   } catch (error: unknown) {
     return Response.json(
       {
