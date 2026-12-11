@@ -24,6 +24,5 @@
       "@unplugin-pwa/core/pwa-assets"
     ]
   },
-  "include": [".astro/types.d.ts", "**/*", "./worker-configuration.d.ts"],
-  "exclude": ["dev-dist", "dist", "public"]
+  "include": ["src/**/*", ".astro/types.d.ts", ".cloudflare/types/index.d.ts"]
 }

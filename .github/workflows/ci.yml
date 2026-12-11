@@ -35,4 +35,4 @@ jobs:
         run: pnpm install
 
       - name: Run check
-        run: pnpm ci:checks
+        run: pnpm checks

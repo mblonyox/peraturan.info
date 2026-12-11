@@ -33,7 +33,7 @@ export default defineConfig([
   },
   globalIgnores([
     ".astro/",
-    ".wrangler/",
+    ".cloudflare/",
     "dev-dist/",
     "dist/",
     "node_modules/",
