@@ -7,13 +7,18 @@ const baseUrls = import.meta.env.DEV
       "https://raw.githack.com/mblonyox/data-peraturan/main/",
     ];
 
+function isDegraded(res: Response) {
+  return [403, 429, 503].includes(res.status);
+}
+
 async function getDataResponse(path: string, method?: Request["method"]) {
   for (const baseUrl of baseUrls) {
     const url = new URL(path, baseUrl);
     const response = await fetch(url, { method });
     if (response.ok) return response;
     if (response.status === 404) return null;
-    if (response.status === 429 || response.status === 403) continue;
+    if (isDegraded(response)) continue;
+
     throw new Error(`HttpError: ${response.status} ${response.statusText}`);
   }
   throw new Error("Cannot get data from any Data's Base URLs.");
