@@ -72,18 +72,18 @@ Astro.cache.set({
   peraturan={peraturan}
   title="Peraturan Terkait"
 >
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
+  <div class="grid grid-cols-1 gap-2 lg:grid-cols-2">
     <div class="lg:col-span-2">
-      <h2 class="text-2xl mb-2">Sumber</h2>
-      <div class="w-full join join-vertical">
+      <h2 class="mb-2 text-2xl">Sumber</h2>
+      <div class="join w-full join-vertical">
         {sumber.map(({ nama, url_page, url_pdf }) => (
-          <div class="join-item collapse bg-base-100 border border-base-300">
+          <div class="collapse join-item border border-base-300 bg-base-100">
             <input name="sumber" type="radio" />
             <div class="collapse-title">{nama}</div>
             <div class="collapse-content">
               <p>
                 <a
-                  class="link inline-block w-full overflow-hidden text-ellipsis whitespace-nowrap"
+                  class="inline-block w-full link overflow-hidden text-ellipsis whitespace-nowrap"
                   href={url_page}
                   rel="noopener noreferrer"
                   target="_blank"
@@ -93,7 +93,7 @@ Astro.cache.set({
               </p>
               {url_pdf && (
                 <iframe
-                  class="w-full aspect-square border border-base-300 rounded-box"
+                  class="aspect-square w-full rounded-box border border-base-300"
                   loading="lazy"
                   src={`https://docs.google.com/gview?url=${url_pdf}&embedded=true`}
                   title={nama}
@@ -106,8 +106,8 @@ Astro.cache.set({
     </div>
     {terkait.map(({ title, items }) => (
       <div>
-        <h2 class="text-2xl mb-2">{title}</h2>
-        <div class="list bg-base-100 border border-base-300 rounded-box max-h-[50vh] overflow-y-auto">
+        <h2 class="mb-2 text-2xl">{title}</h2>
+        <div class="list max-h-[50vh] overflow-y-auto rounded-box border border-base-300 bg-base-100">
           {items.map(({ catatan, peraturan: { path, judul, rujukPendek } }) => (
             <div class="list-row">
               <a class="link" href={path}>

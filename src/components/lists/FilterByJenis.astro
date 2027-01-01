@@ -1,10 +1,14 @@
 ---
+import {
+  type JenisPeraturan,
+  JenisPeraturanMap,
+  JenisPeraturanOrders,
+} from "@/lib/constants";
+
 interface Props {
-  data: Record<string, number>;
+  data: Record<JenisPeraturan, number>;
   tahun?: string;
 }
-
-import { JENIS2_PERATURAN, NAMA2_JENIS } from "@/lib/constants";
 
 const { data, tahun } = Astro.props;
 ---
@@ -14,20 +18,19 @@ const { data, tahun } = Astro.props;
   <ul class="menu menu-vertical">
     <li>
       <a class="link" href={`/all/${tahun ?? ""}`}>
-        {" "}
-        Semua jenis{" "}
+        Semua&nbsp;jenis
       </a>
     </li>
     {Object.entries(data)
       .sort(
         (a, b) =>
-          JENIS2_PERATURAN.indexOf(a[0] as never) -
-          JENIS2_PERATURAN.indexOf(b[0] as never),
+          JenisPeraturanOrders.indexOf(a[0] as never) -
+          JenisPeraturanOrders.indexOf(b[0] as never),
       )
       .map(([jenis, jumlah]) => (
         <li>
           <a class="link" href={`/${jenis}/${tahun ?? ""}`}>
-            {NAMA2_JENIS[jenis].pendek}&nbsp;({jumlah})
+            {JenisPeraturanMap[jenis as JenisPeraturan].pendek}&nbsp;({jumlah})
           </a>
         </li>
       ))}

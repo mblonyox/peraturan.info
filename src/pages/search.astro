@@ -54,9 +54,9 @@ const paginationProps = { total, page, pageSize: limit };
 <RootLayout {...layoutProps}>
   <PageHeading {...headingProps} />
   <div class="container">
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-2">
+    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
       {hits.map(({ document: { path, judul, jenis, nomor } }) => (
-        <div class="bg-base-200 card card-border sm:card-side shadow-sm">
+        <div class="card bg-base-200 shadow-sm card-border sm:card-side">
           <figure class="sm:flex-1">
             <Image
               alt={judul}
@@ -68,7 +68,7 @@ const paginationProps = { total, page, pageSize: limit };
           </figure>
           <div class="card-body sm:flex-2">
             <div
-              class="card-title tooltip tooltip-bottom tooltip-end"
+              class="tooltip tooltip-bottom tooltip-end card-title"
               data-tip={judul}
             >
               <p class="line-clamp-3 font-bold">{judul}</p>

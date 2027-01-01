@@ -1,23 +1,35 @@
-export const JENIS2_PERATURAN = [
-  "uu",
-  "perppu",
-  "pp",
-  "perpres",
-  "permenkeu",
-] as const;
+export enum JenisPeraturan {
+  UU = "uu",
+  Perppu = "perppu",
+  PP = "pp",
+  Perpres = "perpres",
+  Permenkeu = "permenkeu",
+}
 
-export type JenisPeraturan = (typeof JENIS2_PERATURAN)[number];
+export const JenisPeraturanOrders: JenisPeraturan[] = [
+  JenisPeraturan.UU,
+  JenisPeraturan.Perppu,
+  JenisPeraturan.PP,
+  JenisPeraturan.Perpres,
+  JenisPeraturan.Permenkeu,
+];
 
-export const NAMA2_JENIS: Record<
-  JenisPeraturan | string,
+export const JenisPeraturanMap: Record<
+  JenisPeraturan,
   { pendek: string; panjang: string }
 > = {
-  uu: { pendek: "UU", panjang: "Undang-Undang" },
-  perppu: {
+  [JenisPeraturan.UU]: { pendek: "UU", panjang: "Undang-Undang" },
+  [JenisPeraturan.Perppu]: {
     pendek: "Perpu",
     panjang: "Peraturan Pemerintah Penganti Undang-undang",
   },
-  pp: { pendek: "PP", panjang: "Peraturan Pemerintah" },
-  perpres: { pendek: "Perpres", panjang: "Peraturan Presiden" },
-  permenkeu: { pendek: "PMK", panjang: "Peraturan Menteri Keuangan" },
+  [JenisPeraturan.PP]: { pendek: "PP", panjang: "Peraturan Pemerintah" },
+  [JenisPeraturan.Perpres]: {
+    pendek: "Perpres",
+    panjang: "Peraturan Presiden",
+  },
+  [JenisPeraturan.Permenkeu]: {
+    pendek: "PMK",
+    panjang: "Peraturan Menteri Keuangan",
+  },
 };

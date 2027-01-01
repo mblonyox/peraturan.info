@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { JENIS2_PERATURAN } from "../constants";
+import { JenisPeraturanOrders } from "../constants";
 
 export const $searchParams = z
   .custom<URLSearchParams>()
@@ -12,7 +12,7 @@ export const $pageLimit = z.object({
 });
 
 export const $peraturanPaths = z.object({
-  jenis: z.enum(JENIS2_PERATURAN),
+  jenis: z.enum(JenisPeraturanOrders),
   tahun: z.string().regex(/^\d{4}$/),
   nomor: z.string().regex(/^\d+$/),
 });

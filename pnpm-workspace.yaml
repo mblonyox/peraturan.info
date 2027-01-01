@@ -14,3 +14,8 @@ overrides:
   css-what: ^8.1.0
   domutils: ^4.1.0
   satori: ^0.33.5
+  ws: ^8.23.4
+  vite@*: 'catalog:'
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vite-plus: 1.12.0

@@ -107,7 +107,7 @@ export function handlerPartials(
       const pasal = token;
       const ayats = token.tokens as PeraturanToken[];
       token = ayats.find((t) => {
-        const slug = t.nomor?.toLowerCase().replaceAll(/[\(\)]/g, "");
+        const slug = t.nomor?.toLowerCase().replaceAll(/[()]/g, "");
         return t.type === "ayat" && slug === ayat;
       });
       if (!token) return null;
@@ -118,7 +118,7 @@ export function handlerPartials(
         if (prevToken.nomor) {
           prev = {
             name: `${pasal.nomor} ayat ${prevToken.nomor}`,
-            url: `${pasal.nomor?.toLowerCase().replaceAll(" ", "-")}/ayat-${prevToken.nomor.toLowerCase().replaceAll(/[\(\)]/g, "")}`,
+            url: `${pasal.nomor?.toLowerCase().replaceAll(" ", "-")}/ayat-${prevToken.nomor.toLowerCase().replaceAll(/[()]/g, "")}`,
           };
         }
       }
@@ -127,7 +127,7 @@ export function handlerPartials(
         if (nextToken.nomor) {
           next = {
             name: `${pasal.nomor} ayat ${nextToken.nomor}`,
-            url: `${pasal.nomor?.toLowerCase().replaceAll(" ", "-")}/ayat-${nextToken.nomor.toLowerCase().replaceAll(/[\(\)]/g, "")}`,
+            url: `${pasal.nomor?.toLowerCase().replaceAll(" ", "-")}/ayat-${nextToken.nomor.toLowerCase().replaceAll(/[()]/g, "")}`,
           };
         }
       }
@@ -224,7 +224,7 @@ export function handlerPartials(
 
   function handleBukuPartial() {
     const re =
-      /^(?:(buku-\w+)\/?)?(?:(bab-[mdclxvi]+)(?:\/(bagian-[a-z\-]+)(?:\/(paragraf-\d+))?)?)?$/;
+      /^(?:(buku-\w+)\/?)?(?:(bab-[mdclxvi]+)(?:\/(bagian-[a-z-]+)(?:\/(paragraf-\d+))?)?)?$/;
     const match = re.exec(partials);
     if (!match) return null;
     const [, buku, bab, bagian, paragraf] = match;

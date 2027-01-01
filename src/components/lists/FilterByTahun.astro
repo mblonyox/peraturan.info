@@ -1,7 +1,9 @@
 ---
+import type { JenisPeraturan } from "@/lib/constants";
+
 interface Props {
   data: Record<string, number>;
-  jenis?: string;
+  jenis?: JenisPeraturan;
 }
 
 const { data, jenis } = Astro.props;
@@ -13,8 +15,7 @@ const { data, jenis } = Astro.props;
     <ul class="menu menu-vertical">
       <li>
         <a class="link" href={`/${jenis ?? "all"}`}>
-          {" "}
-          Semua tahun{" "}
+          Semua&nbsp;tahun
         </a>
       </li>
       {Object.entries(data)

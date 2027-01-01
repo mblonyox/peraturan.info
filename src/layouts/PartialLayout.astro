@@ -51,7 +51,7 @@ const {
         for="outline"
       ></label>
       <div class="min-h-screen w-11/12 bg-base-100 p-2">
-        <label class="btn btn-ghost float-right" for="outline">
+        <label class="btn float-right btn-ghost" for="outline">
           <Icon name="ri:close-line" />
           <span>Tutup</span>
         </label>
@@ -59,7 +59,7 @@ const {
       </div>
     </aside>
     <div class="drawer-content">
-      <div class="alert alert-warning alert-soft" role="alert">
+      <div class="alert alert-soft alert-warning" role="alert">
         <Icon name="ri:error-warning-line" />
         <div>
           <h5 class="text-lg font-bold">Disclaimer</h5>
@@ -78,7 +78,7 @@ const {
           </p>
         </div>
       </div>
-      <div class="flex justify-between my-2" id="nav-control">
+      <div class="my-2 flex justify-between" id="nav-control">
         <label class="btn btn-outline" for="outline">
           <Icon name="ri:node-tree" />
           <span class="hidden md:inline">Outline</span>
@@ -89,11 +89,11 @@ const {
         <PrintButton client:load />
       </div>
       <div class="flex w-full">
-        <div class="hidden lg:block max-w-1/4 2xl:max-w-3/8 max-h-[75vh] overflow-y-auto in-[&:has(#outline:checked)]:lg:hidden">
+        <div class="hidden max-h-[75vh] max-w-1/4 overflow-y-auto lg:block in-[&:has(#outline:checked)]:lg:hidden 2xl:max-w-3/8">
           <Outline tokens={rootTokens} />
         </div>
-        <div class="divider divider-horizontal hidden lg:flex in-[&:has(#outline:checked)]:lg:hidden"></div>
-        <div class="flex-1 max-h-[75vh] overflow-y-auto">
+        <div class="divider hidden divider-horizontal lg:flex in-[&:has(#outline:checked)]:lg:hidden"></div>
+        <div class="max-h-[75vh] flex-1 overflow-y-auto">
           <div class="peraturan wadah">
             <div class="kertas scale-70 sm:scale-80 md:scale-90 lg:scale-100">
               <div class="isi">

@@ -2,9 +2,9 @@
 import { Icon } from "astro-iconset/components";
 
 import {
-  JENIS2_PERATURAN,
   type JenisPeraturan,
-  NAMA2_JENIS,
+  JenisPeraturanMap,
+  JenisPeraturanOrders,
 } from "@/lib/constants";
 
 const pathname = Astro.url.pathname;
@@ -23,7 +23,7 @@ function formatPartials(segment: string): string {
 function segmentsToBreadcrumbs(segments: string[]) {
   const breadcrumbs: { name: string; url: string }[] = [];
   let url = "";
-  let jenis: string | undefined;
+  let jenis: JenisPeraturan | undefined;
   let tahun: string | undefined;
 
   const segment1 = segments.at(0);
@@ -41,12 +41,12 @@ function segmentsToBreadcrumbs(segments: string[]) {
       breadcrumbs.push({ name: "Semua peraturan", url });
       break;
     default: {
-      if (JENIS2_PERATURAN.includes(segment1 as JenisPeraturan)) {
+      if (JenisPeraturanOrders.includes(segment1 as JenisPeraturan)) {
+        jenis = segment1 as JenisPeraturan;
         breadcrumbs.push({
-          name: NAMA2_JENIS[segment1].panjang,
+          name: JenisPeraturanMap[jenis].panjang,
           url,
         });
-        jenis = segment1;
       }
       break;
     }
@@ -66,7 +66,7 @@ function segmentsToBreadcrumbs(segments: string[]) {
   if (jenis && tahun && segment3 && /^\d+$/.test(segment3)) {
     url += `/${segment3}`;
     breadcrumbs.push({
-      name: `${NAMA2_JENIS[jenis].pendek} No. ${segment3} Th. ${tahun}`,
+      name: `${JenisPeraturanMap[jenis].pendek} No. ${segment3} Th. ${tahun}`,
       url,
     });
   }

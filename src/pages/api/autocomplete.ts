@@ -17,7 +17,7 @@ export const GET: APIRoute = async ({ request, cache }) => {
     return Response.json(items);
   } catch (error) {
     return Response.json(
-      { error: `Internal Server Error: ${error}` },
+      { error: `Internal Server Error: ${String(error)}` },
       { status: 500 },
     );
   }

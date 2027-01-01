@@ -3,7 +3,7 @@ import { Readable } from "node:stream";
 import type { APIRoute } from "astro";
 import { SitemapIndexStream } from "sitemap";
 
-import { JENIS2_PERATURAN, YEAR } from "@/lib/constants";
+import { JenisPeraturanOrders, YEAR } from "@/lib/constants";
 import { getFilterByTahunCount } from "@/lib/db";
 
 export const GET: APIRoute = async ({ site, cache }) => {
@@ -21,7 +21,7 @@ export const GET: APIRoute = async ({ site, cache }) => {
 
 async function* generateItems(origin?: string): AsyncGenerator<string> {
   yield `${origin}/sitemap.xml`;
-  for (const jenis of JENIS2_PERATURAN) {
+  for (const jenis of JenisPeraturanOrders) {
     const filterByTahun = await getFilterByTahunCount({ jenis });
     for (const tahun of Object.keys(filterByTahun)) {
       yield `${origin}/${jenis}/${tahun}/sitemap.xml`;

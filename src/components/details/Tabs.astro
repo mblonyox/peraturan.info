@@ -29,9 +29,9 @@ if (activeTabIndex < 0) {
 }
 ---
 
-<div class="card card-border border">
+<div class="card border card-border">
   <div
-    class="tabs tabs-lift bg-base-200 rounded-box rounded-b-none"
+    class="tabs-lift tabs rounded-box rounded-b-none bg-base-200"
     role="tablist"
   >
     {tabs.map(({ name, path, disabled }, i) => {
@@ -41,7 +41,7 @@ if (activeTabIndex < 0) {
           aria-disabled={disabled}
           aria-selected={isActive}
           class:list={[
-            `tab flex-1 z-1`,
+            `tab z-1 flex-1`,
             { "tab-active": isActive, "tab-disabled": disabled },
           ]}
           href={`${basePath}/${path}`}

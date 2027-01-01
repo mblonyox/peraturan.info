@@ -10,21 +10,21 @@ const basePath = `/${jenis}/${tahun}/${nomor}`;
 ---
 
 {!prev ? (
-  <button class="btn btn-outline mx-2" disabled type="button">
+  <button class="btn mx-2 btn-outline" disabled type="button">
     &lt;&lt;
   </button>
 ) : (
-  <a class="btn btn-outline mx-2" href={`${basePath}/${prev.url}`}>
+  <a class="btn mx-2 btn-outline" href={`${basePath}/${prev.url}`}>
     &lt;&lt;
     <span class="hidden md:inline">{prev.name}</span>
   </a>
 )}
 {!next ? (
-  <button class="btn btn-outline mx-2" disabled type="button">
+  <button class="btn mx-2 btn-outline" disabled type="button">
     &gt;&gt;
   </button>
 ) : (
-  <a class="btn btn-outline mx-2" href={`${basePath}/${next.url}`}>
+  <a class="btn mx-2 btn-outline" href={`${basePath}/${next.url}`}>
     &gt;&gt;
     <span class="hidden md:inline">{next.name}</span>
   </a>

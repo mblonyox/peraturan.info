@@ -7,7 +7,7 @@ import FilterByTahun from "@/components/lists/FilterByTahun.astro";
 import PageHeading from "@/components/PageHeading.astro";
 import Pagination from "@/components/Pagination.astro";
 import RootLayout from "@/layouts/RootLayout.astro";
-import { NAMA2_JENIS, YEAR } from "@/lib/constants";
+import { JenisPeraturanMap, YEAR } from "@/lib/constants";
 import {
   getFilterByJenisCount,
   getFilterByTahunCount,
@@ -57,7 +57,7 @@ const end = start + hasil.length - 1;
 const headingProps = {
   title:
     "Daftar " +
-    (jenis ? NAMA2_JENIS[jenis].panjang : "semua peraturan") +
+    (jenis ? JenisPeraturanMap[jenis].panjang : "semua peraturan") +
     (tahun ? ` pada tahun ${tahun}.` : "."),
   description: `Menampilkan urutan ${
     start === end ? start : `${start} s.d. ${end}`
@@ -86,7 +86,7 @@ Astro.cache.set({
         class="drawer-overlay"
         for="filters"
       ></label>
-      <div class="bg-base-100 min-h-screen p-5">
+      <div class="min-h-screen bg-base-100 p-5">
         <FilterByJenis {...filterByJenisProps} />
         <FilterByTahun {...filterByTahunProps} />
       </div>
@@ -94,7 +94,7 @@ Astro.cache.set({
     <div class="drawer-content">
       <PageHeading {...headingProps} />
       <div class="container my-5">
-        <div class="block lg:hidden my-2">
+        <div class="my-2 block lg:hidden">
           <label aria-label="Open Filters" class="btn" for="filters">
             <Icon name="ri:filter-line" />
             &nbsp;Saring
@@ -105,9 +105,9 @@ Astro.cache.set({
             <FilterByJenis {...filterByJenisProps} />
             <FilterByTahun {...filterByTahunProps} />
           </div>
-          <div class="divider divider-horizontal hidden lg:flex"></div>
+          <div class="divider hidden divider-horizontal lg:flex"></div>
           <div class="flex-1 overflow-x-auto">
-            <table class="table table-zebra border-y-2 border-y-base-300">
+            <table class="table border-y-2 border-y-base-300 table-zebra">
               <thead>
                 <tr>
                   <th scope="col">#</th>

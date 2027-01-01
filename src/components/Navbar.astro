@@ -26,12 +26,12 @@ const menus = [
 
 <nav class="navbar bg-base-200">
   <div class="navbar-start">
-    <div class="flex-none lg:hidden dropdown">
+    <div class="dropdown flex-none lg:hidden">
       <button aria-label="Nav Menu" class="btn m-1" tabindex="0">
         <Icon name="ri:menu-line" />
       </button>
       <ul
-        class="menu dropdown-content bg-base-300 rounded-box z-1 p-2 shadow-2xl"
+        class="dropdown-content menu z-1 rounded-box bg-base-300 p-2 shadow-2xl"
         tabindex="-1"
       >
         {menus.map(({ href, text, menu }) => (
@@ -75,7 +75,7 @@ const menus = [
         width="48"
       />
     </a>
-    <ul class="hidden lg:flex menu menu-horizontal rounded-box gap-2">
+    <ul class="menu menu-horizontal hidden gap-2 rounded-box lg:flex">
       {menus.map(({ href, text, menu }) => (
         <li>
           {menu ? (
@@ -85,7 +85,7 @@ const menus = [
                 <Icon class="inline-block" name="ri:arrow-drop-down-line" />
               </button>
               <ul
-                class="menu dropdown-content bg-base-300 rounded-box z-1 p-2 shadow-2xl"
+                class="dropdown-content menu z-1 rounded-box bg-base-300 p-2 shadow-2xl"
                 tabindex="-1"
               >
                 {menu.map(({ href, text }) => (
@@ -119,7 +119,7 @@ const menus = [
   </div>
   <div class="navbar-end">
     <div
-      class="hidden lg:block scheme-light my-auto mx-auto"
+      class="mx-auto my-auto hidden scheme-light lg:block"
       google-add-preferred-source-btn
     />
     <ThemeSwitcher client:load transition:persist />

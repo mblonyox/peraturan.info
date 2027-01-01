@@ -32,7 +32,7 @@ const rules = {
   pasal: /^(Pasal \d+[A-Z]*)\n([^]+?)(?=\nPasal \d+[A-Z]*\n|\n{3,}|$)/,
   pasalRomawi: /^(Pasal [MDCLXVI]+)\n([^]+?)(?=\nPasal [MDCLXVI]+\n|\n{3,}|$)/,
   ayat: /^(\(\d+[a-z]*\))[ \t]([^]+?)(?=\n\(\d+[a-z]*\)[ \t]|\n{3,}|$)/,
-  butir: /^([ \t]{0,6})([a1][\)\.])[ \t][^\n]+?(?=\n|$)/,
+  butir: /^([ \t]{0,6})([a1][).])[ \t][^\n]+?(?=\n|$)/,
   container: /^([ \t]{0,6}):{3}\n([^]+?)\n\1:{3}/,
   indentedBlock: /^(?:(?:&emsp;){2}[^\n]+\n?)+/,
 };
@@ -383,7 +383,7 @@ const butirList: TokenizerAndRendererExtension = {
   name: "butir-list",
   level: "block",
   start(src) {
-    return src.search(/\n+[ \t]{0,6}[a1][\)\.]/);
+    return src.search(/\n+[ \t]{0,6}[a1][).]/);
   },
   tokenizer(src: string) {
     const cap = rules.butir.exec(src);

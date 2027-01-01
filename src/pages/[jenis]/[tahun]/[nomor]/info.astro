@@ -31,9 +31,9 @@ Astro.cache.set({
 ---
 
 <DetailLayout description={description} peraturan={peraturan} title="Informasi">
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
+  <div class="grid grid-cols-1 gap-2 lg:grid-cols-2">
     <div>
-      <h2 class="text-2xl mb-2">Metadata</h2>
+      <h2 class="mb-2 text-2xl">Metadata</h2>
       <table class="table table-zebra">
         <tbody>
           <tr>
@@ -93,10 +93,10 @@ Astro.cache.set({
       </table>
     </div>
     <div>
-      <h2 class="text-2xl mb-2">Tampilan</h2>
+      <h2 class="mb-2 text-2xl">Tampilan</h2>
       <Image
         alt={rujukPendek}
-        class="rounded-box w-full h-auto"
+        class="h-auto w-full rounded-box"
         height={890}
         src={new URL(path + "/thumbnail.png", Astro.site).href}
         width={540}

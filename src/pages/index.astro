@@ -68,7 +68,7 @@ const imgUrl = `https://picsum.photos/seed/${hashedSeed}/800?blur=5`;
           src="/logo.webp"
           width={256}
         />
-        <h1 class="text-5xl font-bold mb-2">
+        <h1 class="mb-2 text-5xl font-bold">
           Peraturan<span class="text-neutral-500">.Info</span>
         </h1>
         <p class="mb-5">
@@ -90,17 +90,17 @@ const imgUrl = `https://picsum.photos/seed/${hashedSeed}/800?blur=5`;
       </div>
     </div>
   </div>
-  <div class="container flex flex-col lg:flex-row my-5">
-    <ul class="list justify-between rounded-box bg-base-200 flex-1">
+  <div class="container my-5 flex flex-col lg:flex-row">
+    <ul class="list flex-1 justify-between rounded-box bg-base-200">
       <li class="p-4 pb-2 text-xl font-bold">Terbaru</li>
       {terbaru.slice(0, 5).map(({ path, nomor, judul, tanggal }) => (
         <li class="list-row">
-          <div class="flex flex-col items-center justify-center card p-4 bg-base-300 font-thin opacity-50">
+          <div class="card flex flex-col items-center justify-center bg-base-300 p-4 font-thin opacity-50">
             <span class="text-xl">{tanggal.split(" ")[1].slice(0, 3)}</span>
             <span class="text-3xl">
               {tanggal.split(" ")[0].padStart(2, "0")}
             </span>
-            <span class="text-sm border-t border-dashed mt-1">
+            <span class="mt-1 border-t border-dashed text-sm">
               {tanggal.split(" ")[2]}
             </span>
           </div>
@@ -114,20 +114,20 @@ const imgUrl = `https://picsum.photos/seed/${hashedSeed}/800?blur=5`;
           />
           <div class="list-col-grow">
             <div class="text-xs">{tanggal}</div>
-            <a class="font-semibold link" href={path}>
+            <a class="link font-semibold" href={path}>
               <Icon class="inline" name="ri:link" /> {nomor}
             </a>
-            <p class="text-sm line-clamp-3">{judul}</p>
+            <p class="line-clamp-3 text-sm">{judul}</p>
           </div>
         </li>
       ))}
     </ul>
     <div class="divider lg:divider-horizontal"></div>
-    <ul class="list justify-between rounded-box bg-base-200 flex-1">
+    <ul class="list flex-1 justify-between rounded-box bg-base-200">
       <li class="p-4 pb-2 text-xl font-bold">Terpopuler</li>
       {terpopuler.slice(0, 5).map(({ path, nomor, judul, count }, index) => (
         <li class="list-row">
-          <div class="text-4xl font-thin opacity-50 tabular-nums">
+          <div class="text-4xl font-thin tabular-nums opacity-50">
             #{index + 1}
           </div>
           <Image
@@ -140,10 +140,10 @@ const imgUrl = `https://picsum.photos/seed/${hashedSeed}/800?blur=5`;
           />
           <div class="list-col-grow">
             <div class="text-xs">{count} kali dilihat</div>
-            <a class="font-semibold link" href={path}>
+            <a class="link font-semibold" href={path}>
               <Icon class="inline" name="ri:link" /> {nomor}
             </a>
-            <p class="text-sm line-clamp-3">{judul}</p>
+            <p class="line-clamp-3 text-sm">{judul}</p>
           </div>
         </li>
       ))}

@@ -23,10 +23,7 @@ const subTokenFilter = (token: PeraturanToken) =>
   token.type === "pasal" ||
   token.type === "ayat";
 const slugify = (str: string) =>
-  str
-    .toLowerCase()
-    .replaceAll(" ", "-")
-    .replaceAll(/[\(\)]/g, "");
+  str.toLowerCase().replaceAll(" ", "-").replaceAll(/[()]/g, "");
 
 const nomor =
   (token.type === "ayat" ? "ayat " : "") +
@@ -90,7 +87,7 @@ if (token.type == "pasal") {
         <li>
           <a class="link text-wrap" href={subPath}>
             <span>
-              <Icon class="inline mr-1" name="ri:link" />
+              <Icon class="mr-1 inline" name="ri:link" />
               {judul}
             </span>
           </a>
@@ -104,7 +101,7 @@ if (token.type == "pasal") {
     <div class="flex flex-col gap-2">
       <a class="link text-wrap" href={subPath}>
         <span>
-          <Icon class="inline mr-1" name="ri:link" />
+          <Icon class="mr-1 inline" name="ri:link" />
           {judul}
         </span>
       </a>
@@ -115,7 +112,7 @@ if (token.type == "pasal") {
             <li>
               <a class="link text-wrap" href={href}>
                 <span>
-                  <Icon class="inline mr-1" name="ri:link" />
+                  <Icon class="mr-1 inline" name="ri:link" />
                   {ellipsis(text)}
                 </span>
               </a>

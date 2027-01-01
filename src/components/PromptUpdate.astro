@@ -3,20 +3,20 @@ import { Icon } from "astro-iconset/components";
 ---
 
 <div aria-labelledby="toast-message" class="toast" role="alert">
-  <div class="alert alert-vertical md:alert-horizontal hidden" id="pwa-toast">
+  <div class="alert hidden alert-vertical md:alert-horizontal" id="pwa-toast">
     <Icon name="ri:information-line" />
     <span id="toast-message">Memperbarui...</span>
-    <button class="btn btn-sm btn-primary hidden" id="pwa-refresh">
+    <button class="btn hidden btn-primary btn-sm" id="pwa-refresh">
       <span class="italic">Reload</span>
     </button>
-    <button class="btn btn-sm btn-ghost" id="pwa-close">
+    <button class="btn btn-ghost btn-sm" id="pwa-close">
       Tutup
     </button>
   </div>
 </div>
 
 <script>
-  /* eslint-disable @typescript-eslint/no-non-null-assertion */
+  /* oxlint-disable @typescript-eslint/no-non-null-assertion */
   import { registerSW } from "virtual:pwa-register";
 
   window.addEventListener("load", () => {
@@ -28,7 +28,7 @@ import { Icon } from "astro-iconset/components";
     const pwaRefreshBtn =
       pwaToast.querySelector<HTMLButtonElement>("#pwa-refresh")!;
 
-    // eslint-disable-next-line prefer-const
+    // oxlint-disable-next-line prefer-const
     let refreshSW: (() => Promise<void>) | undefined;
 
     const hidePwaToast = (raf = false) => {

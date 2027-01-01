@@ -17,10 +17,10 @@ const tweetText = ellipsis(text ?? title, 240);
 const waText = ellipsis(text ?? title, 240) + " " + url;
 ---
 
-<div class="flex flex-col md:flex-row gap-1 my-2 md:my-3 lg:my-6">
+<div class="my-2 flex flex-col gap-1 md:my-3 md:flex-row lg:my-6">
   <div class="flex-1">
     <a
-      class="btn btn-block btn-sm md:btn-md lg:btn-lg bg-[#15202b] text-neutral-content"
+      class="btn btn-block bg-[#15202b] text-neutral-content btn-sm md:btn-md lg:btn-lg"
       href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(url)}`}
       rel="noopener noreferrer"
       target="_blank"
@@ -31,7 +31,7 @@ const waText = ellipsis(text ?? title, 240) + " " + url;
   </div>
   <div class="flex-1">
     <a
-      class="btn btn-block btn-sm md:btn-md lg:btn-lg bg-[#25D366] text-neutral-content"
+      class="btn btn-block bg-[#25D366] text-neutral-content btn-sm md:btn-md lg:btn-lg"
       href={`https://wa.me/?text=${encodeURIComponent(waText)}`}
       rel="noopener noreferrer"
       target="_blank"
@@ -42,7 +42,7 @@ const waText = ellipsis(text ?? title, 240) + " " + url;
   </div>
   <div class="flex-1">
     <a
-      class="btn btn-block btn-sm md:btn-md lg:btn-lg bg-[#0e76a8] text-neutral-content"
+      class="btn btn-block bg-[#0e76a8] text-neutral-content btn-sm md:btn-md lg:btn-lg"
       href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
       rel="noopener noreferrer"
       target="_blank"

@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 
-import { type JenisPeraturan, NAMA2_JENIS } from "@/lib/constants";
+import { type JenisPeraturan, JenisPeraturanMap } from "@/lib/constants";
 
 const db = env.DATABASE;
 
@@ -66,11 +66,11 @@ export class Peraturan {
   }
 
   get namaJenisPendek() {
-    return NAMA2_JENIS[this.jenis].pendek;
+    return JenisPeraturanMap[this.jenis].pendek;
   }
 
   get namaJenisPanjang() {
-    return NAMA2_JENIS[this.jenis].panjang;
+    return JenisPeraturanMap[this.jenis].panjang;
   }
 
   get nomorPendek() {
@@ -147,7 +147,7 @@ export async function getFilterByJenisCount({
   jenis,
   tahun,
 }: {
-  jenis?: string;
+  jenis?: JenisPeraturan;
   tahun?: string;
 }) {
   const { results } = await db
@@ -161,17 +161,15 @@ export async function getFilterByJenisCount({
     .all();
 
   return Object.fromEntries(
-    results
-      .filter((v) => !!v.jenis)
-      .map((v) => [v.jenis as string, v.jumlah as number]),
-  );
+    results.filter((v) => !!v.jenis).map((v) => [v.jenis, v.jumlah]),
+  ) as Record<JenisPeraturan, number>;
 }
 
 export async function getFilterByTahunCount({
   jenis,
   tahun,
 }: {
-  jenis?: string;
+  jenis?: JenisPeraturan;
   tahun?: string;
 }) {
   const { results } = await db
